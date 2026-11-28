@@ -27,6 +27,10 @@ Item {
     ? Math.min(Style.space(320), width * img.implicitHeight / Math.max(1, img.implicitWidth))
     : (thumb.visible ? thumb.height + (note.visible ? note.implicitHeight : 0) : note.implicitHeight)
 
+  // Tell the conversation when this picture changes height, so a list pinned to the bottom stays there.
+  signal resized()
+  onImplicitHeightChanged: resized()
+
   function poll() {
     if (!app || device === "" || uniqueId === "") return
     app.request("GET", "/sms/attachment?device=" + encodeURIComponent(device) + "&part=" + partId
@@ -79,5 +83,13 @@ Item {
     foreground: root.fetchState === "failed" ? Hues.red : Hues.muted
     font.pixelSize: Style.font.bodySmall
     wrapMode: Text.Wrap
+  }
+
+  // Click: open the full picture in the default external viewer.
+  MouseArea {
+    anchors.fill: parent
+    enabled: root.fetchState === "ready" && root.path !== ""
+    cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
+    onClicked: Qt.openUrlExternally("file://" + root.path)
   }
 }

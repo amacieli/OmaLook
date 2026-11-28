@@ -33,12 +33,13 @@ SettingsPage {
     which.running = true
   }
 
-  // Parse `kdeconnect-cli -l` lines: "- Name: <id> (paired and reachable)"
+  // Parse `kdeconnect-cli -l` lines: "- Name: <id> on <ip> via LAN (paired and reachable)"
+  // (the " on <ip> via <link>" part is absent when the device is not currently reachable)
   function parseDevices(text) {
     var out = []
     var lines = text.split("\n")
     for (var i = 0; i < lines.length; i++) {
-      var m = lines[i].match(/^- (.*): ([0-9a-f_]+)(?: \((.*)\))?\s*$/)
+      var m = lines[i].match(/^- (.*): ([0-9a-f_]+)(?: on .*?)?(?: \(([^()]*)\))?\s*$/)
       if (!m) continue
       var flags = m[3] || ""
       out.push({

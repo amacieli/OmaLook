@@ -42,16 +42,19 @@ Item {
   PaneFrame { tint: Hues.green; focused: root.paneFocused; hotkey: root.hotkey; title: root.hasThread ? root.title : "Conversation" }
 
   // ---- keyboard scrolling (called through SmsView by the key registry)
+  property bool pinned: true   // stay at the newest message while pictures load and change heights
   function scrollBy(px) {
     var max = Math.max(0, list.contentHeight - list.height)
     list.contentY = Math.max(0, Math.min(max, list.contentY + px))
+    pinned = list.atYEnd || list.contentY >= max - 1
   }
+  function imageResized() { if (pinned) list.positionViewAtEnd() }
   function scrollPages(frac) { scrollBy(frac * list.height * 0.9) }
   function scrollEdge(bottom) {
-    if (bottom) list.positionViewAtEnd()
-    else { list.positionViewAtBeginning(); root.olderRequested() }
+    if (bottom) { list.positionViewAtEnd(); pinned = true }
+    else { list.positionViewAtBeginning(); pinned = false; root.olderRequested() }
   }
-  function toBottom() { list.positionViewAtEnd(); list.positionViewAtEnd() }
+  function toBottom() { list.positionViewAtEnd(); list.positionViewAtEnd(); pinned = true }
   readonly property bool atBottom: list.atYEnd
   // Keep the visible messages in place after older ones were inserted above them.
   function keepAfterPrepend(count) { list.positionViewAtIndex(count, ListView.Beginning) }
@@ -186,6 +189,7 @@ Item {
                     uniqueId: modelData.unique_id
                     preview: modelData.preview || ""
                     width: msg.imageWidth
+                    onResized: root.imageResized()
                   }
                 }
                 UiText {
