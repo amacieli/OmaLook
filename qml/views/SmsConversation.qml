@@ -43,18 +43,22 @@ Item {
 
   // ---- keyboard scrolling (called through SmsView by the key registry)
   property bool pinned: true   // stay at the newest message while pictures load and change heights
+  // Scroll limits. A ListView with variable-height delegates moves originY and revises contentHeight as
+  // delegates are built, so the limits come from both (contentY 0 is not the top) and the delegates are
+  // all kept built (cacheBuffer below) so the estimate does not drift while scrolling.
+  readonly property real minY: list.originY - list.topMargin
+  readonly property real maxY: Math.max(minY, list.originY + list.contentHeight - list.height + list.bottomMargin)
   function scrollBy(px) {
-    var max = Math.max(0, list.contentHeight - list.height)
-    list.contentY = Math.max(0, Math.min(max, list.contentY + px))
-    pinned = list.atYEnd || list.contentY >= max - 1
+    list.contentY = Math.max(minY, Math.min(maxY, list.contentY + px))
+    pinned = list.contentY >= maxY - 1
   }
-  function imageResized() { if (pinned) list.positionViewAtEnd() }
+  function imageResized() { if (pinned) list.contentY = maxY }
   function scrollPages(frac) { scrollBy(frac * list.height * 0.9) }
   function scrollEdge(bottom) {
-    if (bottom) { list.positionViewAtEnd(); pinned = true }
+    if (bottom) { list.positionViewAtEnd(); list.contentY = maxY; pinned = true }
     else { list.positionViewAtBeginning(); pinned = false; root.olderRequested() }
   }
-  function toBottom() { list.positionViewAtEnd(); list.positionViewAtEnd(); pinned = true }
+  function toBottom() { list.positionViewAtEnd(); list.contentY = maxY; pinned = true }
   readonly property bool atBottom: list.atYEnd
   // Keep the visible messages in place after older ones were inserted above them.
   function keepAfterPrepend(count) { list.positionViewAtIndex(count, ListView.Beginning) }
@@ -88,6 +92,12 @@ Item {
       clip: true
       boundsBehavior: Flickable.StopAtBounds
       ScrollBar.vertical: ThemedScrollBar {}
+      // A thread is at most a few hundred short texts: build every delegate so contentHeight is exact.
+      cacheBuffer: 1000000
+      // Layout settling (text wrap, pictures) changes the height after the first jump to the end.
+      onContentHeightChanged: if (root.pinned) contentY = root.maxY
+      onMovementStarted: root.pinned = false
+      onMovementEnded: root.pinned = contentY >= root.maxY - 1
       model: root.model
       spacing: Style.spacing.sm
       topMargin: Style.spacing.lg

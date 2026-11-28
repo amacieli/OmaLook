@@ -229,6 +229,7 @@ RowLayout {
     msgModel.clear()
     hasMore = false
     _msgSerial++
+    conv.pinned = true
     if (openThread) loadNewest(true)
   }
 
