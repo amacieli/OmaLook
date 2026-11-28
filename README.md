@@ -32,11 +32,11 @@ for the HTML mail renderer (without them the app uses Qt's rich-text renderer).
 - `qml/`: the UI (`shell.qml`, `AppShell.qml`, and `mail/ compose/ keys/ settings/ state/ views/ Ui/`).
 - `plugin/omalook-compose/`: the C++ QML plugin for the compose editor.
 - `tools/render/`: the WebKitGTK helper process that renders HTML mail to PNG.
-- `docs/`: plans, specs and the tracker. `COMPONENT_REFERENCE.md` at the repo root lists dependency versions.
+- `docs/`: plans and specs. `COMPONENT_REFERENCE.md` at the repo root lists dependency versions.
 
 ## Documentation
 
-- [`docs/TRACKER.md`](docs/TRACKER.md): open and fixed issues, with stable IDs.
+- [GitHub issues](https://github.com/amacieli/OmaLook/issues): all outstanding work. Old tracker IDs (OL-NNN) are in the issue titles.
 - [`docs/privacy-policy.md`](docs/privacy-policy.md): what is stored locally, what leaves the machine,
   and how to remove it.
 - [`AGENTS.md`](AGENTS.md): working notes for developers and coding agents, including the security rules.

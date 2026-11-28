@@ -20,7 +20,7 @@ It is a single-user desktop app, not a multi-tenant service, so judge threats ag
 READ FIRST, in this order, before forming opinions:
 1. AGENTS.md (working notes, hard-won rules; README.md is stale, ignore it)
 2. docs/COMPONENT_REFERENCE.md (dependency/version master guide)
-3. docs/TRACKER.md (known issues, stable OL-### IDs; do not re-report what is already tracked, reference it)
+3. GitHub issues (known issues, stable OL-### IDs; do not re-report what is already tracked, reference it)
 4. docs/privacy-policy.md (what the app claims it does with data; check the code against the claims)
 5. docs/PLAN-*.md and docs/KEYS.md as needed for the subsystem you are examining
 
@@ -205,7 +205,7 @@ Examine in this order, because these are the entry points reachable without trus
 
 ## Part 3: After the review
 
-1. Open one TRACKER.md entry per accepted finding (new stable OL-### IDs; never reuse), linking to the
+1. Open one GitHub issue per accepted finding (new stable OL-### IDs; never reuse), linking to the
    relevant REVIEW section.
 2. Fix Confirmed High/Critical items first, one commit each, stating what was verified. Re-run the PoC to show
    it no longer works.

@@ -158,7 +158,7 @@ Rust: `src/compose.rs` (MIME `multipart/mixed`, limits table, forgot-regex helpe
 `src/providers/gmail.rs` (stream MIME, upload endpoint), `src/providers/graph.rs` (forward originals removal), `src/attachments.rs` (reuse original download for forward),
 `src/fs_browse.rs` (recents, bookmarks, sort, glob), `src/settings.rs` + `src/models.rs` (`[attachments]` keys), `src/main.rs` (routes), `src/db.rs` (recent files, optional).
 QML: `qml/compose/AttachBrowser.qml`, new `qml/compose/AttachStrip.qml` and `AttachList.qml`, `ComposeView.qml` (swap chip bar), `qml/keys/AppCommands.qml`, `qml/compose/modes.js` (stale text), `qml/settings/pages/MailPage.qml`.
-Docs: `docs/KEYS.md` (compose attach section: it is missing today), `docs/TRACKER.md`, `docs/PLAN-compose.md` (mark Gmail attachments done when it is).
+Docs: `docs/KEYS.md` (compose attach section: it is missing today), GitHub issues, `docs/PLAN-compose.md` (mark Gmail attachments done when it is).
 
 New routes (sketch): `GET /attach/limits?account=`, `POST /attach/validate` (paths → `AttachmentDraft[]` with state), `GET /attach/recents`, `POST /attach/pick-external`. Compose send/cancel unchanged on the wire except for the extra `forwarded_keep` ids.
 
@@ -193,7 +193,7 @@ What changes in the plan:
 
 ### Phase 1 — Truth and safety (backend only, no visible change)
 
-**Status: done 2026-11-01** (361 lib tests pass; not yet run through the live HTTP path: see TRACKER OL-035). Built as `src/attach_spool.rs`, limits table in `src/compose.rs` (`attachment_limits`, `check_attachments`), worker lifecycle in `src/outbox.rs`, `/attach/limits` in `src/main.rs`. Deviations from the text below: the spool is also removed when a send ends `failed` (nothing can retry a failed row, so keeping it would only leak disk); a spool younger than 1 hour is never swept (it may still be copying); the Gmail refusal stays until phase 2; the disk-full test exercises the write-failure path and the ENOSPC mapping separately because a full disk cannot be faked portably.
+**Status: done 2026-11-01** (361 lib tests pass; not yet run through the live HTTP path: see GitHub issue OL-035). Built as `src/attach_spool.rs`, limits table in `src/compose.rs` (`attachment_limits`, `check_attachments`), worker lifecycle in `src/outbox.rs`, `/attach/limits` in `src/main.rs`. Deviations from the text below: the spool is also removed when a send ends `failed` (nothing can retry a failed row, so keeping it would only leak disk); a spool younger than 1 hour is never swept (it may still be copying); the Gmail refusal stays until phase 2; the disk-full test exercises the write-failure path and the ENOSPC mapping separately because a full disk cannot be faked portably.
 - Spool snapshot (3.2), send-time re-validation, orphan sweep; unit tests: file deleted, replaced, grown during the undo window; Undo restores source paths; disk-full; sweep removes orphans.
 - Capability table per provider (3.3) and `GET /attach/limits`.
 - Document the existing compose attach keys in `KEYS.md`; fix the stale `modes.js` text.

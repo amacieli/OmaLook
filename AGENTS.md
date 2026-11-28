@@ -2,7 +2,7 @@
 
 Native Linux mail/calendar/contacts/tasks/SMS client: **Rust backend daemon + Qt/QML UI** (runs under Quickshell),
 Omarchy-themed, keyboard-first. Providers: Microsoft Graph (Exchange/Outlook), Gmail, others via `src/providers/`.
-Renamed from "omarchylook" on 2026-10-12. `README.md` is the short entry point; this file, `docs/TRACKER.md` and
+Renamed from "omarchylook" on 2026-10-12. `README.md` is the short entry point; this file, the [GitHub issues](https://github.com/amacieli/OmaLook/issues) and
 `COMPONENT_REFERENCE.md` (master dependency/version guide, repo root) hold the working detail.
 
 ## Layout
@@ -10,7 +10,7 @@ Renamed from "omarchylook" on 2026-10-12. `README.md` is the short entry point; 
   `compose.rs`, `outbox.rs`, `search.rs`, `invites.rs`, `calendar_daemon.rs`, `sms_daemon.rs`.
 - `qml/` UI (`shell.qml`, `AppShell.qml`, `mail/ compose/ keys/ settings/ state/ views/ Ui/`); `plugin/omalook-compose/` C++ QML plugin.
 - `tools/render/` WebKitGTK helper process that renders HTML mail to PNG (Qt's own renderer is not used for HTML).
-- `docs/` plans and specs (KEYS.md, PLAN-*.md, TRACKER.md); `notes/` is **gitignored** personal notes.
+- `docs/` plans and specs (KEYS.md, PLAN-*.md); `notes/` is **gitignored** personal notes.
 
 ## Build / run / test
 - `./build.sh [--release] [--live] [--clean]` — builds to `./target` unless `OMALOOK_BUILD_DIR` is set (env, or `~/.config/omalook/build.env`; nothing machine-specific is committed). On the main PC that file points at `/mnt/d/omalook-build` because the project lives on NFS and building in-tree is very slow.
@@ -49,7 +49,7 @@ Renamed from "omarchylook" on 2026-10-12. `README.md` is the short entry point; 
 ## Git
 - Remote `origin` = github.com/amacieli/OmaLook. **No feature branches needed (user decision, 2026-10-16): lump all work together on the current branch (`main`) and commit there. Push only when the user asks.** Verify upstream is current before pushing or rebasing.
 - `build.sh` is part of the project: **commit and push it with every other change** (user decision, 2026-10-24). The working tree may still hold other uncommitted work of the user's (staged deletions of the old Python backend): **stage selectively, never `git add -A`, and leave that out unless asked.** (There is no `omalook` symlink in the project root any more; there is no `run.sh` either: run the dev build with `QML_DIR=$PWD/qml <build dir>/debug/omalook` (the build script prints the exact line), after closing the live app.) `packaging/` is tracked; include its changes when they are part of the work.
-- Update `docs/TRACKER.md` (stable IDs, never reuse) when fixing or finding issues. Commit message states what was verified.
+- Work is tracked in GitHub issues (https://github.com/amacieli/OmaLook/issues), not in a file. File an issue when you find work; title it `OL-NNN: …` (the old IDs OL-001..OL-095 are kept in titles; never reuse one, next is OL-096); close it or comment when you fix it. Commit message states what was verified and cites the issue (`Refs #N` / `Fixes #N`). The retired `docs/TRACKER.md` is in git history (last at commit 4f35669).
 - Asking before restarting the running app or `--live` deploys is expected.
 
 ## Delegation

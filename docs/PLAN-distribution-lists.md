@@ -46,7 +46,7 @@ These become tracker items when confirmed (phase 0). They are prerequisites, not
 ## 2. Terminology (decide first)
 
 "List" is taken: PeopleView's "Contact lists" are folders. Proposal: rename that section to **Folders**, and use **Lists** for distribution lists
-everywhere (UI, commands, docs). Alternative name "Groups" collides with Google "labels" and Microsoft 365 groups; "Lists" matches the TRACKER wording.
+everywhere (UI, commands, docs). Alternative name "Groups" collides with Google "labels" and Microsoft 365 groups; "Lists" matches the issue-tracker wording.
 
 ## 3. Direction: what the rest of OmaLook and the terminal world suggest
 
@@ -165,7 +165,7 @@ Read tools first (`lists_list`, `lists_get`, `lists_resolve` returning the expan
 
 Rust: new `src/db/lists.rs`, `src/lists.rs` (model, resolve, import/export, merge), `src/lists_daemon.rs` (link sync + outbox worker), `src/providers/lists.rs` (trait) with `google_lists.rs` and `graph_lists.rs`; changes to `src/providers/google_contacts.rs` (keep multi-label membership, sync tokens, writes), `src/providers/contacts.rs` (writes, categories, deletion), `src/contacts_daemon.rs` (deletions, full vs recent fetch), `src/db.rs` (folder id scoping fix, new columns), `src/compose.rs` (expansion hook, recipient cap, placement), `src/models.rs`, `src/settings.rs`, `src/main.rs` (routes: `GET/POST /lists`, `/lists/members`, `/lists/link`, `/lists/resolve`, `/lists/import`, `/lists/export`, `/lists/log`), `src/mcp/*`.
 QML: `qml/views/PeopleView.qml` (Lists tab, Folders rename), new `qml/views/ListsPane.qml`, `qml/compose/RecipientField.qml` (list suggestions, chip, expand), `qml/state/AppState.qml` (lists model, refreshing contacts), `qml/keys/AppCommands.qml`, `qml/settings/pages/*`.
-Docs: `docs/KEYS.md`, `docs/TRACKER.md`, `docs/PLAN-compose.md` (recipient chips note).
+Docs: `docs/KEYS.md`, GitHub issues, `docs/PLAN-compose.md` (recipient chips note).
 
 ## 6. Phases (each ends with a clean `cargo build --release` + tests + check-in; commits on `main`)
 
